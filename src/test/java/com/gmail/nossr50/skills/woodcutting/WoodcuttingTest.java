@@ -610,11 +610,13 @@ class WoodcuttingTest extends MMOTestEnvironment {
     }
 
     private void invokeDropTreeFellerLootFromBlocks(final Set<Block> blocks) {
+        final Block startingBlock = mock(Block.class, "startingBlock");
+
         try {
             final Method method = WoodcuttingManager.class.getDeclaredMethod(
-                    "dropTreeFellerLootFromBlocks", Set.class);
+                    "dropTreeFellerLootFromBlocks", Set.class, Block.class);
             method.setAccessible(true);
-            method.invoke(woodcuttingManager, blocks);
+            method.invoke(woodcuttingManager, blocks, startingBlock);
         } catch (Exception exception) {
             throw new RuntimeException(exception);
         }

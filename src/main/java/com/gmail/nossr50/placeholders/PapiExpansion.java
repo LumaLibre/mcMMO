@@ -7,7 +7,7 @@ import com.gmail.nossr50.datatypes.player.McMMOPlayer;
 import com.gmail.nossr50.datatypes.skills.PrimarySkillType;
 import com.gmail.nossr50.mcMMO;
 import com.gmail.nossr50.util.player.UserManager;
-import com.gmail.nossr50.util.skills.XPBoostAmount;
+import com.gmail.nossr50.util.skills.PerksUtils;
 import com.gmail.nossr50.util.skills.SkillTools;
 import com.gmail.nossr50.util.text.StringUtils;
 import java.util.Map;
@@ -195,15 +195,7 @@ public class PapiExpansion extends PlaceholderExpansion {
             return null;
         }
 
-        double modifier = XPBoostAmount.NONE;
-        for (XPBoostAmount xpBoostAmount : XPBoostAmount.getByHighestMultiplier()) {
-            if (xpBoostAmount.hasBoostPermission(player, skill)) {
-                modifier = xpBoostAmount.getMultiplier();
-                break;
-            }
-        }
-
-        return String.valueOf(modifier);
+        return String.valueOf(PerksUtils.getXpPerkMultiplier(player, skill));
     }
 
     public String isExpEventActive(Player player) {
