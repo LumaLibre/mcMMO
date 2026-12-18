@@ -1,19 +1,57 @@
 package com.gmail.nossr50.util.skills;
 
+import com.gmail.nossr50.config.experience.ExperienceConfig;
 import com.gmail.nossr50.datatypes.player.McMMOPlayer;
 import com.gmail.nossr50.datatypes.skills.PrimarySkillType;
 import com.gmail.nossr50.events.skills.SkillActivationPerkEvent;
 import com.gmail.nossr50.util.Permissions;
 import com.gmail.nossr50.util.player.UserManager;
+import java.util.List;
+import java.util.function.BiPredicate;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.entity.Player;
+import org.bukkit.permissions.Permissible;
 
 public final class PerksUtils {
     private static final int LUCKY_SKILL_ACTIVATION_CHANCE = 75;
     private static final int NORMAL_SKILL_ACTIVATION_CHANCE = 100;
+    private static final double NO_XP_PERK_MULTIPLIER = 1.0;
+
+    /**
+     * One fixed-multiplier XP perk tier; tiers are checked strongest-first and the first one
+     * the player holds wins.
+     */
+    private record XpPerkTier(double modifier,
+                              BiPredicate<Permissible, PrimarySkillType> permissionCheck) {
+    }
+
+    private static final List<XpPerkTier> XP_PERK_TIERS = List.of(
+        new XpPerkTier(4, Permissions::quadrupleXp),
+        new XpPerkTier(3, Permissions::tripleXp),
+        new XpPerkTier(2.5, Permissions::doubleAndOneHalfXp),
+        new XpPerkTier(2, Permissions::doubleXp),
+        new XpPerkTier(1.5, Permissions::oneAndOneHalfXp),
+        new XpPerkTier(1.25, Permissions::oneAndAQuarterXp),
+        new XpPerkTier(1.1, Permissions::oneAndOneTenthXp));
 
     private PerksUtils() {
+    }
+
+    /**
+     * Returns the XP perk multiplier a player gets for a skill: the custom boost if they hold
+     * it, otherwise the strongest fixed tier they hold, otherwise 1.0.
+     *
+     * @param player the player to check
+     * @param skill the skill to check
+     * @return the XP perk multiplier
+     */
+    public static double getXpPerkMultiplier(Player player, PrimarySkillType skill) {
+        if (Permissions.customXpBoost(player, skill)) {
+            return ExperienceConfig.getInstance().getCustomXpPerkBoost();
+        }
+
+        return resolveFixedXpPerkMultiplier(player, skill);
     }
 
     public static int handleCooldownPerks(Player player, int cooldown) {
@@ -53,15 +91,17 @@ public final class PerksUtils {
 
         final double modifier;
 
-        if (XPBoostAmount.CUSTOM.hasBoostPermission(player, skill)) {
+        // Checked once here rather than via getXpPerkMultiplier so the custom permission
+        // isn't resolved twice when debug output is on.
+        if (Permissions.customXpBoost(player, skill)) {
             if (debugMode) {
                 player.sendMessage(ChatColor.GOLD + "[DEBUG] " + ChatColor.DARK_GRAY
                     + "XP perk multiplier is custom!");
             }
 
-            modifier = XPBoostAmount.CUSTOM.getMultiplier();
+            modifier = ExperienceConfig.getInstance().getCustomXpPerkBoost();
         } else {
-            modifier = resolveXpPerkModifier(player, skill);
+            modifier = resolveFixedXpPerkMultiplier(player, skill);
         }
 
         final float modifiedXP = (float) (xp * modifier);
@@ -81,21 +121,17 @@ public final class PerksUtils {
 
     /**
      * Resolves the fixed-multiplier XP perk the player holds. Tiers are checked strongest-first
-     * and the first match wins; the custom boost is handled separately by the caller because it
+     * and the first match wins; the custom boost is handled separately by callers because it
      * outranks every fixed tier regardless of its configured multiplier.
      */
-    private static double resolveXpPerkModifier(Player player, PrimarySkillType skill) {
-        for (XPBoostAmount xpBoostAmount : XPBoostAmount.getByHighestMultiplier()) {
-            if (xpBoostAmount == XPBoostAmount.CUSTOM) {
-                continue;
-            }
-
-            if (xpBoostAmount.hasBoostPermission(player, skill)) {
-                return xpBoostAmount.getMultiplier();
+    private static double resolveFixedXpPerkMultiplier(Player player, PrimarySkillType skill) {
+        for (XpPerkTier tier : XP_PERK_TIERS) {
+            if (tier.permissionCheck().test(player, skill)) {
+                return tier.modifier();
             }
         }
 
-        return XPBoostAmount.NONE;
+        return NO_XP_PERK_MULTIPLIER;
     }
 
     /**

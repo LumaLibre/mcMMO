@@ -513,6 +513,8 @@ Green_Thumb_Replanting_Crops:
 ###
 Bonus_Drops:
     Herbalism:
+        Red_Shrub: true
+        Shelf_Mushroom: true
         Bush: true
         Cactus_Flower: true
         Firefly_Bush: true
@@ -599,6 +601,8 @@ Bonus_Drops:
         Medium_Amethyst_Bud: true
         Large_Amethyst_Bud: true
         Amethyst_Cluster: true
+        Icicle: true
+        Ice_Crystal: true
         Amethyst_Shard: true
         Deepslate: true
         Cobbled_Deepslate: true
@@ -667,8 +671,10 @@ Bonus_Drops:
         Cherry_Log: true
         Dark_Oak_Wood: true
         Pale_Oak_Wood: true
+        Poplar_Wood: true
         Dark_Oak_Log: true
         Pale_Oak_Log: true
+        Poplar_Log: true
         Oak_Wood: true
         Oak_Log: true
         Jungle_Wood: true
@@ -723,25 +729,12 @@ Commands:
 #  Settings for particles
 ###
 Particles:
-    # These settings determine if fireworks should get launched when a player activates/deactivates an ability
-    Ability_Activation: false
-    Ability_Deactivation: false
-
-    # Determines if the fireworks should be a large ball or a small one
-    LargeFireworks: true
-
     # Use particle effect when these abilities trigger
     Bleed: true
     Dodge: true
-    Flux: true
     Greater_Impact: true
     Call_of_the_Wild: true
     Cripple: true
-
-    # These settings determine if fireworks should get launched when a player levels-up,
-    # this will happen by default for every 100 levels.
-    LevelUp_Enabled: true
-    LevelUp_Tier: 100
 #
 #  Settings for sounds
 ###

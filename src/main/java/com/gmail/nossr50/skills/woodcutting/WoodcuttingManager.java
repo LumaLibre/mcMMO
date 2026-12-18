@@ -52,8 +52,8 @@ public class WoodcuttingManager extends SkillManager {
     public static final String SAPLING = "sapling";
     public static final String PROPAGULE = "propagule";
     private static final Predicate<ItemStack> IS_SAPLING_OR_PROPAGULE =
-            p -> p.getType().getKey().getKey().toLowerCase().contains(SAPLING)
-                    || p.getType().getKey().getKey().toLowerCase().contains(PROPAGULE);
+        p -> p.getType().getKey().getKey().toLowerCase().contains(SAPLING)
+            || p.getType().getKey().getKey().toLowerCase().contains(PROPAGULE);
     private boolean treeFellerReachedThreshold = false;
     private static int treeFellerThreshold;
 
@@ -62,12 +62,12 @@ public class WoodcuttingManager extends SkillManager {
      * excluded.
      */
     private static final int[][] directions = {
-            new int[]{-2, -1}, new int[]{-2, 0}, new int[]{-2, 1},
-            new int[]{-1, -2}, new int[]{-1, -1}, new int[]{-1, 0}, new int[]{-1, 1},
-            new int[]{-1, 2},
-            new int[]{0, -2}, new int[]{0, -1}, new int[]{0, 1}, new int[]{0, 2},
-            new int[]{1, -2}, new int[]{1, -1}, new int[]{1, 0}, new int[]{1, 1}, new int[]{1, 2},
-            new int[]{2, -1}, new int[]{2, 0}, new int[]{2, 1},
+        new int[]{-2, -1}, new int[]{-2, 0}, new int[]{-2, 1},
+        new int[]{-1, -2}, new int[]{-1, -1}, new int[]{-1, 0}, new int[]{-1, 1},
+        new int[]{-1, 2},
+        new int[]{0, -2}, new int[]{0, -1}, new int[]{0, 1}, new int[]{0, 2},
+        new int[]{1, -2}, new int[]{1, -1}, new int[]{1, 0}, new int[]{1, 1}, new int[]{1, 2},
+        new int[]{2, -1}, new int[]{2, 0}, new int[]{2, 1},
     };
 
     public WoodcuttingManager(McMMOPlayer mmoPlayer) {
@@ -77,31 +77,31 @@ public class WoodcuttingManager extends SkillManager {
 
     public boolean canUseLeafBlower(ItemStack heldItem) {
         return Permissions.isSubSkillEnabled(getPlayer(), SubSkillType.WOODCUTTING_LEAF_BLOWER)
-                && hasUnlockedSubskill(getPlayer(), SubSkillType.WOODCUTTING_LEAF_BLOWER)
-                && ItemUtils.isAxe(heldItem);
+            && hasUnlockedSubskill(getPlayer(), SubSkillType.WOODCUTTING_LEAF_BLOWER)
+            && ItemUtils.isAxe(heldItem);
     }
 
     public boolean canUseTreeFeller(ItemStack heldItem) {
         return mmoPlayer.getAbilityMode(SuperAbilityType.TREE_FELLER)
-                && ItemUtils.isAxe(heldItem);
+            && ItemUtils.isAxe(heldItem);
     }
 
     private boolean checkHarvestLumberActivation(Material material) {
         return Permissions.isSubSkillEnabled(getPlayer(), SubSkillType.WOODCUTTING_HARVEST_LUMBER)
-                && RankUtils.hasReachedRank(1, getPlayer(), SubSkillType.WOODCUTTING_HARVEST_LUMBER)
-                && ProbabilityUtil.isSkillRNGSuccessful(SubSkillType.WOODCUTTING_HARVEST_LUMBER,
-                mmoPlayer)
-                && mcMMO.p.getGeneralConfig()
-                .getDoubleDropsEnabled(PrimarySkillType.WOODCUTTING, material);
+            && RankUtils.hasReachedRank(1, getPlayer(), SubSkillType.WOODCUTTING_HARVEST_LUMBER)
+            && ProbabilityUtil.isSkillRNGSuccessful(SubSkillType.WOODCUTTING_HARVEST_LUMBER,
+            mmoPlayer)
+            && mcMMO.p.getGeneralConfig()
+            .getDoubleDropsEnabled(PrimarySkillType.WOODCUTTING, material);
     }
 
     private boolean checkCleanCutsActivation(Material material) {
         return Permissions.isSubSkillEnabled(getPlayer(), SubSkillType.WOODCUTTING_HARVEST_LUMBER)
-                && RankUtils.hasReachedRank(1, getPlayer(), SubSkillType.WOODCUTTING_HARVEST_LUMBER)
-                && ProbabilityUtil.isSkillRNGSuccessful(SubSkillType.WOODCUTTING_CLEAN_CUTS,
-                mmoPlayer)
-                && mcMMO.p.getGeneralConfig()
-                .getDoubleDropsEnabled(PrimarySkillType.WOODCUTTING, material);
+            && RankUtils.hasReachedRank(1, getPlayer(), SubSkillType.WOODCUTTING_HARVEST_LUMBER)
+            && ProbabilityUtil.isSkillRNGSuccessful(SubSkillType.WOODCUTTING_CLEAN_CUTS,
+            mmoPlayer)
+            && mcMMO.p.getGeneralConfig()
+            .getDoubleDropsEnabled(PrimarySkillType.WOODCUTTING, material);
     }
 
     /**
@@ -116,7 +116,7 @@ public class WoodcuttingManager extends SkillManager {
 
     public void processBonusDropCheck(@NotNull Block block) {
         if (mcMMO.p.getGeneralConfig()
-                .getDoubleDropsEnabled(PrimarySkillType.WOODCUTTING, block.getType())) {
+            .getDoubleDropsEnabled(PrimarySkillType.WOODCUTTING, block.getType())) {
             // Tree Feller sets this flag before calling into this method. Tree Feller removes
             // blocks via setType(AIR) and never fires BlockDropItemEvent, so the
             // markDropsAsBonus metadata approach would silently do nothing. Fall back to the
@@ -136,7 +136,7 @@ public class WoodcuttingManager extends SkillManager {
                     }
                     //No Mastery (no Clean Cuts)
                 } else if (Permissions.canUseSubSkill(getPlayer(),
-                        SubSkillType.WOODCUTTING_HARVEST_LUMBER)) {
+                    SubSkillType.WOODCUTTING_HARVEST_LUMBER)) {
                     if (checkHarvestLumberActivation(block.getType())) {
                         spawnHarvestLumberBonusDrops(block);
                     }
@@ -158,7 +158,7 @@ public class WoodcuttingManager extends SkillManager {
                     }
                 }
             } else if (Permissions.canUseSubSkill(getPlayer(),
-                    SubSkillType.WOODCUTTING_HARVEST_LUMBER)) {
+                SubSkillType.WOODCUTTING_HARVEST_LUMBER)) {
                 if (checkHarvestLumberActivation(block.getType())) {
                     BlockUtils.markDropsAsBonus(block, 1);
                 }
@@ -201,10 +201,10 @@ public class WoodcuttingManager extends SkillManager {
 
         // If the tool can't sustain the durability loss
         if (!handleDurabilityLoss(treeFellerBlocks, player.getInventory().getItemInMainHand(),
-                player)) {
+            player)) {
             NotificationManager.sendPlayerInformation(player,
-                    NotificationType.SUBSKILL_MESSAGE_FAILED,
-                    "Woodcutting.Skills.TreeFeller.Splinter");
+                NotificationType.SUBSKILL_MESSAGE_FAILED,
+                "Woodcutting.Skills.TreeFeller.Splinter");
 
             double health = player.getHealth();
 
@@ -216,8 +216,7 @@ public class WoodcuttingManager extends SkillManager {
             return;
         }
 
-
-        dropTreeFellerLootFromBlocks(treeFellerBlocks);
+        dropTreeFellerLootFromBlocks(treeFellerBlocks, startingBlock);
         treeFellerReachedThreshold = false; // Reset the value after we're done with Tree Feller each time.
     }
 
@@ -274,10 +273,10 @@ public class WoodcuttingManager extends SkillManager {
 
         // Check the block up and take different behavior (smaller search) if it's a log
         if (processTreeFellerTargetBlock(block.getRelative(BlockFace.UP), futureCenterBlocks,
-                treeFellerBlocks, trunkOrigin, neighbourTreeSeeds)) {
+            treeFellerBlocks, trunkOrigin, neighbourTreeSeeds)) {
             for (int[] dir : directions) {
                 processTreeFellerTargetBlock(block.getRelative(dir[0], 0, dir[1]),
-                        futureCenterBlocks, treeFellerBlocks, trunkOrigin, neighbourTreeSeeds);
+                    futureCenterBlocks, treeFellerBlocks, trunkOrigin, neighbourTreeSeeds);
 
                 if (treeFellerReachedThreshold) {
                     return;
@@ -286,13 +285,13 @@ public class WoodcuttingManager extends SkillManager {
         } else {
             // Cover DOWN
             processTreeFellerTargetBlock(block.getRelative(BlockFace.DOWN), futureCenterBlocks,
-                    treeFellerBlocks, trunkOrigin, neighbourTreeSeeds);
+                treeFellerBlocks, trunkOrigin, neighbourTreeSeeds);
             // Search in a cube
             for (int y = -1; y <= 1; y++) {
                 for (int[] dir : directions) {
                     processTreeFellerTargetBlock(block.getRelative(dir[0], y, dir[1]),
-                            futureCenterBlocks, treeFellerBlocks, trunkOrigin,
-                            neighbourTreeSeeds);
+                        futureCenterBlocks, treeFellerBlocks, trunkOrigin,
+                        neighbourTreeSeeds);
 
                     if (treeFellerReachedThreshold) {
                         return;
@@ -320,7 +319,7 @@ public class WoodcuttingManager extends SkillManager {
      * @return True if the tool can sustain the durability loss
      */
     private static boolean handleDurabilityLoss(@NotNull Set<Block> treeFellerBlocks,
-            @NotNull ItemStack inHand, @NotNull Player player) {
+                                                @NotNull ItemStack inHand, @NotNull Player player) {
         //Treat the NBT tag for unbreakable and the durability enchant differently
         ItemMeta meta = inHand.getItemMeta();
 
@@ -339,7 +338,7 @@ public class WoodcuttingManager extends SkillManager {
         // Call PlayerItemDamageEvent first to make sure it's not cancelled
         //TODO: Put this event stuff in handleDurabilityChange
         final PlayerItemDamageEvent event = new PlayerItemDamageEvent(player, inHand,
-                durabilityLoss);
+            durabilityLoss);
         Bukkit.getPluginManager().callEvent(event);
 
         if (event.isCancelled()) {
@@ -363,9 +362,9 @@ public class WoodcuttingManager extends SkillManager {
      * @return true if and only if the given block was a Log not already in treeFellerBlocks.
      */
     private boolean processTreeFellerTargetBlock(@NotNull Block block,
-            @NotNull List<Block> futureCenterBlocks,
-            @NotNull Set<Block> treeFellerBlocks, Block trunkOrigin,
-            Deque<Block> neighbourTreeSeeds) {
+                                                 @NotNull List<Block> futureCenterBlocks,
+                                                 @NotNull Set<Block> treeFellerBlocks, Block trunkOrigin,
+                                                 Deque<Block> neighbourTreeSeeds) {
         if (treeFellerBlocks.contains(block)) {
             return false;
         }
@@ -373,7 +372,7 @@ public class WoodcuttingManager extends SkillManager {
         // Check the material before the slower placed-block lookup, as most scanned blocks are air
         final boolean isLog = BlockUtils.hasWoodcuttingXP(block);
         if (!isLog && !BlockUtils.isNonWoodPartOfTree(block)
-                || mcMMO.getUserBlockTracker().isIneligible(block)) {
+            || mcMMO.getUserBlockTracker().isIneligible(block)) {
             return false;
         }
 
@@ -384,8 +383,8 @@ public class WoodcuttingManager extends SkillManager {
 
         if (isLog) {
             if (trunkOrigin != null
-                    && (Math.abs(block.getX() - trunkOrigin.getX()) > 1
-                    || Math.abs(block.getZ() - trunkOrigin.getZ()) > 1)) {
+                && (Math.abs(block.getX() - trunkOrigin.getX()) > 1
+                || Math.abs(block.getZ() - trunkOrigin.getZ()) > 1)) {
                 // Log belongs to a neighboring tree, fell it after this one
                 neighbourTreeSeeds.add(block);
                 return false;
@@ -404,20 +403,30 @@ public class WoodcuttingManager extends SkillManager {
      * Handles the dropping of blocks
      *
      * @param treeFellerBlocks List of blocks to be dropped
+     * @param startingBlock the block the player broke; its break was already simulated in
+     *     {@link #processTreeFeller(Block)}, so it isn't simulated again here
      */
-    private void dropTreeFellerLootFromBlocks(@NotNull Set<Block> treeFellerBlocks) {
+    private void dropTreeFellerLootFromBlocks(@NotNull Set<Block> treeFellerBlocks,
+                                              @NotNull Block startingBlock) {
         Player player = getPlayer();
         int xp = 0;
         int processedLogCount = 0;
         ItemStack itemStack = player.getInventory().getItemInMainHand();
         final boolean knockOnWood = hasUnlockedSubskill(player,
-                SubSkillType.WOODCUTTING_KNOCK_ON_WOOD);
+            SubSkillType.WOODCUTTING_KNOCK_ON_WOOD);
         final boolean knockOnWoodXpOrbs = knockOnWood
-                && RankUtils.hasReachedRank(2, player, SubSkillType.WOODCUTTING_KNOCK_ON_WOOD)
-                && mcMMO.p.getAdvancedConfig().isKnockOnWoodXPOrbEnabled();
+            && RankUtils.hasReachedRank(2, player, SubSkillType.WOODCUTTING_KNOCK_ON_WOOD)
+            && mcMMO.p.getAdvancedConfig().isKnockOnWoodXPOrbEnabled();
 
         for (Block block : treeFellerBlocks) {
             int beforeXP = xp;
+
+            // Lets protection plugins veto individual blocks (e.g. a neighbouring claim)
+            if (!block.equals(startingBlock) && !EventUtils.simulateBlockBreak(block, player,
+                FakeBlockBreakEventType.TREE_FELLER)) {
+                continue;
+            }
+
             final boolean isLog = BlockUtils.hasWoodcuttingXP(block);
             final boolean isNonWoodPartOfTree = BlockUtils.isNonWoodPartOfTree(block);
 
@@ -431,25 +440,27 @@ public class WoodcuttingManager extends SkillManager {
 
                 //Drop displaced block
                 spawnItemsFromCollection(player, getBlockCenter(block),
-                        block.getDrops(itemStack), ItemSpawnReason.TREE_FELLER_DISPLACED_BLOCK);
+                    block.getDrops(itemStack), ItemSpawnReason.TREE_FELLER_DISPLACED_BLOCK);
 
                 //Bonus Drops / Harvest lumber checks
                 processBonusDropCheck(block);
             } else if (isNonWoodPartOfTree) {
-                // 75% of the time do not drop leaf blocks
-                if (ThreadLocalRandom.current().nextInt(100) > 75) {
+                // Leaves only drop 25% of the time, but guaranteed-drop parts such as shelf
+                // mushrooms always drop since vanilla pops them when their log breaks
+                if (BlockUtils.isTreeFellerGuaranteedDrop(block)
+                    || ThreadLocalRandom.current().nextInt(100) > 75) {
                     spawnItemsFromCollection(player,
-                            getBlockCenter(block),
-                            block.getDrops(itemStack),
-                            ItemSpawnReason.TREE_FELLER_DISPLACED_BLOCK);
+                        getBlockCenter(block),
+                        block.getDrops(itemStack),
+                        ItemSpawnReason.TREE_FELLER_DISPLACED_BLOCK);
                 } else if (knockOnWood) {
                     // if KnockOnWood is unlocked, then drop any saplings from the remaining blocks
                     ItemUtils.spawnItemsConditionally(block.getDrops(itemStack),
-                            IS_SAPLING_OR_PROPAGULE,
-                            ItemSpawnReason.TREE_FELLER_DISPLACED_BLOCK,
-                            getBlockCenter(block),
-                            // only spawn saplings
-                            player
+                        IS_SAPLING_OR_PROPAGULE,
+                        ItemSpawnReason.TREE_FELLER_DISPLACED_BLOCK,
+                        getBlockCenter(block),
+                        // only spawn saplings
+                        player
                     );
                 }
             }
@@ -459,8 +470,8 @@ public class WoodcuttingManager extends SkillManager {
             // nested inside the else-if above, which prevented orbs from spawning on nether tree
             // caps because they have woodcutting XP and never reached the else-if branch.
             if (isNonWoodPartOfTree && knockOnWoodXpOrbs
-                    && ProbabilityUtil.isStaticSkillRNGSuccessful(
-                    PrimarySkillType.WOODCUTTING, mmoPlayer, 10)) {
+                && ProbabilityUtil.isStaticSkillRNGSuccessful(
+                PrimarySkillType.WOODCUTTING, mmoPlayer, 10)) {
                 int randOrbCount = Math.max(1, Misc.getRandom().nextInt(100));
                 Misc.spawnExperienceOrb(block.getLocation(), randOrbCount);
             }
@@ -498,7 +509,7 @@ public class WoodcuttingManager extends SkillManager {
         }
 
         int rawXP = ExperienceConfig.getInstance()
-                .getXp(PrimarySkillType.WOODCUTTING, block.getType());
+            .getXp(PrimarySkillType.WOODCUTTING, block.getType());
 
         if (rawXP <= 0) {
             return 0;
@@ -558,9 +569,9 @@ public class WoodcuttingManager extends SkillManager {
     @Deprecated(since = "2.2.052")
     void spawnHarvestLumberBonusDrops(@NotNull Block block) {
         spawnItemsFromCollection(
-                getPlayer(),
-                getBlockCenter(block),
-                block.getDrops(getPlayer().getInventory().getItemInMainHand()),
-                ItemSpawnReason.BONUS_DROPS);
+            getPlayer(),
+            getBlockCenter(block),
+            block.getDrops(getPlayer().getInventory().getItemInMainHand()),
+            ItemSpawnReason.BONUS_DROPS);
     }
 }

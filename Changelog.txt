@@ -1,4 +1,102 @@
+Version 2.3.003
+    Added compatibility for new blocks, items, and mobs from Minecraft 26.4 (Deep Freeze) to mcMMO
+    Added the Potion of Freezing from Minecraft 26.4 to Alchemy, including its splash, lingering, and extended variants (See notes)
+    Fixed Splash Potions of Wind Charging not brewing into Lingering Potions of Wind Charging (See notes)
+    Fixed the %mcmmo_xprate_<skill>% placeholder showing 1.0 for players with the 1.25x XP perk
+    Added Mining XP values for Icicle and Ice_Crystal to experience.yml
+    Added Mining XP values for Packed_Ice_Bricks, Packed_Ice_Brick_Stairs, Packed_Ice_Brick_Slab, Packed_Ice_Brick_Wall, and Chiseled_Packed_Ice to experience.yml
+    Added Mining XP values for Calcite_Pillar, Calcite_Stairs, Calcite_Slab, and Calcite_Wall to experience.yml
+    Added Mining XP values for Polished_Calcite, Polished_Calcite_Stairs, Polished_Calcite_Slab, and Polished_Calcite_Wall to experience.yml
+    Added Mining XP values for Polished_Calcite_Bricks, Polished_Calcite_Brick_Stairs, Polished_Calcite_Brick_Slab, and Polished_Calcite_Brick_Wall to experience.yml
+    Added Excavation XP values for Snow_Bricks, Snow_Brick_Stairs, Snow_Brick_Slab, and Snow_Brick_Wall to experience.yml
+    Added a Combat XP multiplier for Frostbite to experience.yml
+    Added Bonus_Drops.Mining.Icicle and Bonus_Drops.Mining.Ice_Crystal to config.yml
+    Added ICE_BALL as a Tier 1 Alchemy ingredient and the Potion of Freezing entries to potions.yml (See notes)
+    Added the 'Flurry' music disc (MUSIC_DISC_FLURRY) as a very rare Excavation treasure from Snow_Bricks to treasures.yml (See notes)
+    Added Snow_Bricks to 'Drops_From' for the CAKE, DIAMOND, TRIDENT, MUSIC_DISC_13, MUSIC_DISC_CAT, and MUSIC_DISC_BOUNCE Excavation treasures in treasures.yml (See notes)
+    Lowered the default Calcite XP for Mining in experience.yml (See notes)
+
+    NOTES:
+    experience.yml and config.yml auto-update on startup, so the new Mining, Excavation, Combat, and Bonus_Drops values are added to existing configs automatically.
+    To get the lower Calcite XP, set 'Experience_Values.Mining.Calcite' to 200 in experience.yml, or delete experience.yml to generate a new one.
+    potions.yml does not auto-update. To get the Potion of Freezing recipes and the Wind Charging fix on an existing server, delete potions.yml and mcMMO will generate a new one on the next start up. If you have customized the file, copy the changes over from the default version here: https://github.com/mcMMO-Dev/mcMMO/blob/master/src/main/resources/potions.yml
+    The Wind Charging fix is a one line change if you would rather do it by hand: under SPLASH_POTION_OF_WIND_CHARGING in potions.yml, change 'DRAGON_BREATH: LINGERING_POTION_OF_WIND_CHARGING' to 'DRAGON_BREATH: LINGERING_POTION_WIND_CHARGING'.
+    The Potion of Freezing entries are skipped on Minecraft versions older than 26.4, so the same potions.yml works on every supported version.
+    treasures.yml does not auto-update either, same as potions.yml: delete it or copy the changes over from defaults/treasures.yml.
+
+Version 2.3.002
+    Fixed mcMMO failing to start on Spigot 26.3 servers
+    Improved performance of repairing items in mcMMO
+    Lowered the default Pale_Hanging_Moss XP for Herbalism in experience.yml (See notes)
+    Fixed a read error while updating the FlatFile database overwriting mcmmo.users with only the players read before the error (Thanks cyrne1-7208)
+    Fixed FlatFile players losing their progress when their data could not be read as they joined
+    Fixed FlatFile saves overwriting another player's data when a new player joined with a name that player used to have
+    Fixed FlatFile databases not storing a player's new name until something else about them changed
+    Fixed SQL databases keeping two players under the same name, or taking a name away from the wrong player when someone changed names
+    Fixed a couple of rare issues with SQL players stored before mcMMO kept UUIDs
+    Fixed plugins that look up an offline player through mcMMO giving them back a name another player has taken since
+    Fixed leaderboards, /mcconvert, and commands such as /inspect and /mcremove mishandling players who lost their name to another player
+    Fixed FlatFile database saves reporting success when mcmmo.users could not be written
+    Fixed the FlatFile database being rewritten at every startup once more than one player had lost their name to another player
+    (API) DatabaseManager.newUser(Player) and newUser(String, UUID) on the FlatFile database now return an unloaded profile when mcmmo.users cannot be read or already has a row with that UUID
+    (API) DatabaseManager.saveUser on the FlatFile database now finds a player's row by UUID
+    (API) DatabaseManager.saveUser and newUser(String, UUID) now require a UUID on the FlatFile and SQL databases
+    (API) Added UsernamePlaceholder, the name given to players who lost their name to another player, which DatabaseManager lookups by name now ignore
+    (API) DatabaseManager.loadPlayerProfile(OfflinePlayer) now replaces the stored name with the player's only while they are online
+    (API) SQLDatabaseManager.loadPlayerProfile(String) and loadPlayerProfile(UUID, String) now give the profile the name stored for the player, as FlatFile does, and loadPlayerProfile(UUID, String) no longer changes stored names
+    (API) Added DatabaseManager.getStoredUsersWithUUIDs and the PlayerNameAndUUID record, which tell apart players who share a stored name
+    (API) Deprecated FlatFileDatabaseManager.LEGACY_INVALID_OLD_USERNAME, use UsernamePlaceholder instead
+    (Codebase) Crossbow ricochet reflection no longer modifies the arrow velocity and block face normal vectors it is given (Thanks cyrne1-7208)
+
+    NOTES:
+    To get the lower Pale_Hanging_Moss XP, set 'Experience_Values.Herbalism.Pale_Hanging_Moss' to 1 in experience.yml, or delete experience.yml to generate a new one.
+
 Version 2.3.001
+    Added compatibility for new blocks and items from Minecraft 26.3 to mcMMO
+    Added poplar doors, trapdoors, fences, fence gates, buttons, pressure plates, signs, hanging signs, shelves, and straw beds to the ability/tool blacklists
+    Added poplar leaves and shelf mushrooms to the blocks Tree Feller clears as part of a tree
+    Changed Super Breaker to treat concrete, concrete stairs, and concrete slabs like other pickaxe-target blocks
+    Improved performance of locale message color formatting and skill name matching (Thanks wling-art)
+    Fixed endermen flagged by the 'ExploitFix.EndermanEndermiteFarms' countermeasure giving full combat XP (See notes)
+    Fixed Graceful Roll using the normal Roll damage threshold instead of its own (See notes)
+    Fixed a rare error when multiple players logged in at the same time after a server restart (Thanks Warriorrrr)
+    Fixed a rare error when structures grew on Folia servers (Thanks Warriorrrr)
+    Fixed Rupture never playing its bleed sound, the BLEED entry in sounds.yml works again
+    Fixed the 'ItemMaterialCategory' field in repair.vanilla.yml and salvage.vanilla.yml being ignored (See notes)
+    Fixed next level XP requirements overflowing at extreme skill levels or dropping to zero and below with zero or negative XP formula values in experience.yml
+    Fixed the ExperienceAPI methods setXPOffline, setLevelOffline, and removeXPOffline never saving their changes
+    Fixed leftover banked XP being lost when a plugin cancelled a level up event
+    Fixed rare errors and stale text in messages fetched while /mcreloadlocale was running
+    Added the missing 'Experience_Formula.Player_Tamed.Multiplier' entry to the default experience.yml (See notes)
+    Added Woodcutting XP values for Poplar_Log, Stripped_Poplar_Log, Poplar_Wood, and Stripped_Poplar_Wood to experience.yml
+    Added Herbalism XP values for Red_Shrub and Shelf_Mushroom to experience.yml
+    Added Bonus_Drops.Woodcutting.Poplar_Log and Bonus_Drops.Woodcutting.Poplar_Wood to config.yml
+    Added Bonus_Drops.Herbalism.Red_Shrub and Bonus_Drops.Herbalism.Shelf_Mushroom to config.yml
+    Lowered the default copper XP values for Mining and Smelting in experience.yml (See notes)
+    Changed the default potion names in potions.yml from 'Potion Of' to 'Potion of' to match vanilla (Thanks rasmus123d) (See notes)
+    Removed the unused 'Skills.Swords.SerratedStrikes.BleedTicks' and 'Skills.Swords.Rupture.Explosion_Damage' settings from advanced.yml (See notes)
+    Removed the unused 'Skills.Mining.BlastMining.DebrisReduction' and 'Skills.Mining.BlastMining.DropMultiplier' settings from advanced.yml (See notes)
+    Removed the unused 'Options.Chunklets' and 'Options.ConversionRate' settings from hidden.yml
+    Removed the unused firework and Flux entries under 'Particles' in config.yml (See notes)
+    Removed the inert Tree Feller Rank_2 through Rank_5 entries and the unused Fishing Mastery block from skillranks.yml (See notes)
+    Removed the unused DEFLECT_ARROWS, ABILITY_ACTIVATED_BERSERK, and TIRED entries from sounds.yml
+    Updated Simplified Chinese (zh_CN) locale with translations for the new /xprate, level-up sound, and Scrap Collector messages, plus revised existing entries (Thanks TAHAamaBOT)
+    Removed the unused 'Fishing.Exhausting' locale entry
+    (API) Deprecated the unused Blast Mining getDebrisReduction, getDropMultiplier, and getBlastMiningRankLevel methods in AdvancedConfig and MiningManager
+    (API) Fixed Permissions.tridentsLimitBreak and Permissions.macesLimitBreak checking the wrong permission nodes
+    (Codebase) Removed the AdvancedConfig getSerratedStrikesTicks and getRuptureExplosionDamage methods along with their settings
+    (Codebase) Removed the TIRED, ABILITY_ACTIVATED_BERSERK, and DEFLECT_ARROWS constants from the SoundType enum
+
+    NOTES:
+    experience.yml and config.yml auto-update on startup, so the new Woodcutting and Herbalism XP values and Bonus_Drops entries are added to existing configs automatically.
+    Copper was giving more XP than rarer ores like Iron, these values were set when copper first came out and never got looked at again. For Mining Copper_Ore is now 500 (was 1400) and Deepslate_Copper_Ore is now 750 (was 1900). For Smelting Raw_Copper and Copper_Ore are now 15 (was 75), Deepslate_Copper_Ore is now 25 (was 100), and Copper_Nugget is now 15 (was 85).
+    You will have to adjust experience.yml to get the balance changes, or delete it to generate a new one.
+    The potion rename is cosmetic and only applies to a freshly generated potions.yml, existing files keep the old names unless you edit them. Brewing still works either way since recipes are matched by effect and not by name.
+    Endermen marked by the 'ExploitFix.EndermanEndermiteFarms' countermeasure are meant to give no combat XP, this protection works again. Servers that want enderman and endermite farms to give XP can turn the setting off in experience.yml.
+    Graceful Roll now negates up to 14 damage as set by 'Skills.Acrobatics.GracefulRoll.DamageThreshold' in advanced.yml, it previously used the normal Roll threshold of 7.
+    The default repair.vanilla.yml labeled the material field 'ItemMaterialCategory' while mcMMO was looking for 'MaterialType' instead, so the value was ignored and guessed from the item instead. mcMMO now reads 'ItemMaterialCategory' and falls back to 'MaterialType' if it isn't there, if neither is set the type is still guessed from the item like before. Custom repair and salvage configs do not need updating. The material type only decides which per-material repair or salvage permission applies, and the guess was only wrong for SHIELD (now WOOD) and WARPED_FUNGUS_ON_A_STICK (now STRING).
+    The Player_Tamed multiplier has existed since 2.1.148 but was never written to the default experience.yml, so nobody could see it. Combat XP from mobs tamed by a player is multiplied by this value, it defaults to 0.0 which is what mcMMO has been using all along, so tamed mobs still give no XP unless you change it.
+    The settings removed from config.yml, advanced.yml, hidden.yml, skillranks.yml, and sounds.yml had no effect, gameplay is unchanged. Existing config files do not need updating, leftover entries are ignored. Blast Mining bonus drops and debris have not used the removed settings for a long time, and Tree Feller has a single rank, the extra rank entries did nothing. The removed Particles entries are Ability_Activation, Ability_Deactivation, LargeFireworks, Flux, LevelUp_Enabled, and LevelUp_Tier, none of which triggered anything, the working particle toggles are untouched.
 
 Version 2.3.000
     Added support for running commands when players reach chosen skill levels or power levels (See notes)
