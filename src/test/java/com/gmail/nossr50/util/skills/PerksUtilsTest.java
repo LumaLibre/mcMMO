@@ -25,7 +25,7 @@ import org.junit.jupiter.api.Test;
 class PerksUtilsTest extends MMOTestEnvironment {
     private static final Logger logger = Logger.getLogger(PerksUtilsTest.class.getName());
     private static final PrimarySkillType SKILL = PrimarySkillType.MINING;
-    private static final String CUSTOM_DEBUG_LINE = "XP Perk Multiplier IS CUSTOM!";
+    private static final String CUSTOM_DEBUG_LINE = "XP perk multiplier is custom!";
 
     @BeforeEach
     void setUp() throws InvalidSkillException {
